@@ -6,20 +6,20 @@ class HrunBot < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-darwin-arm64.tar.gz"
-      sha256 "5bd48609104302eb7df3eaea0cd7782eaa3da18dc45e490cafdbf96a21caf246"
+      sha256 "d3bd7fe2bcf60decb14bfbb7a8426c82abe2bcefcb95030548f9f7f1458d00f2"
     else
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-darwin-amd64.tar.gz"
-      sha256 "a5d68c0e61182dfe6d527caa35451fd2ab50c3833fafed3be443c3ef52ce4f09"
+      sha256 "f02494bc01f4e4f9141a0e63ab3df32da4b5d8e68db935b2e093c2d27924260f"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-linux-arm64.tar.gz"
-      sha256 "2bda82da47fddf14ac7284aa90eae214f3624c63ee7d90b4fa1608c99b660dd0"
+      sha256 "cd1eaa119c7c6ae3a56112ed4fff1fd65eb2989ea666649b2c7278f101e48404"
     else
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-linux-amd64.tar.gz"
-      sha256 "0c447d21c2e6255df237e762a54236d838b6eb763701ef1706f3500b3d6de487"
+      sha256 "33d2a1aa3749492466b687db7ebe8d24b259bd4ac9e7a92368c5054188c76d16"
     end
   end
 

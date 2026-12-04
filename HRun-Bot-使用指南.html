@@ -236,7 +236,48 @@
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: inline-block;
+    }
+    .ico-sm {
+      width: 13.5px;
+      height: 13.5px;
+    }
+    .ico-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .num-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .card p {
       margin: 0;
@@ -318,6 +359,9 @@
       border-radius: 12px 12px 3px 12px;
       font-size: 13.5px;
       max-width: 88%;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .bubble-bot {
       align-self: flex-start;
@@ -334,6 +378,9 @@
       font-size: 13px;
       margin-bottom: 4px;
       color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
     .mini-btns {
       display: flex;
@@ -343,12 +390,15 @@
     }
     .mini-btn {
       font-size: 11.5px;
-      padding: 3px 9px;
+      padding: 4px 9px;
       border-radius: 6px;
       background: #fff;
       border: 1px solid var(--border-strong);
       color: var(--ink);
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .mini-btn.primary {
       background: var(--accent);
@@ -657,6 +707,25 @@
   </style>
 </head>
 <body>
+  <!-- Inline SVG Icon Sprite (zero external dependencies) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-folders" viewBox="0 0 24 24"><path d="M20 17a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3.9a2 2 0 0 1-1.69-.9l-.81-1.2a2 2 0 0 0-1.67-.9H8a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2Z"/><path d="M2 8v11a2 2 0 0 0 2 2h14"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol>
+  </svg>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -682,7 +751,7 @@
 
     <!-- Hero -->
     <div class="hero">
-      <div class="hero-eyebrow">🤖 HRun 飞书伴生机器人 · 手机随时掌控多机 AI Agent</div>
+      <div class="hero-eyebrow"><svg class="ico ico-sm"><use href="#i-bot"/></svg>HRun 飞书伴生机器人 · 手机随时掌控多机 AI Agent</div>
       <h1>在飞书里，直接指挥每台电脑上的 AI 研发助手</h1>
       <p class="lead">
         <strong>HRun Bot</strong> 是项目启动与会话管理工具 <strong>HRun</strong> 的飞书远程协作桥接端。
@@ -717,27 +786,27 @@
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>📱 离开工位也不中断</h3>
+          <h3><span class="ico-badge"><svg class="ico"><use href="#i-phone"/></svg></span>离开工位也不中断</h3>
           <p>Agent 跑长任务卡在 <code>[y/n]</code> 审批时，飞书秒推待确认卡片，手机点一下「允许」即可继续跑，不用守在电脑前。</p>
         </div>
         <div class="card">
-          <h3>🗂️ 一项目一群，互不串线</h3>
+          <h3><span class="ico-badge"><svg class="ico"><use href="#i-folders"/></svg></span>一项目一群，互不串线</h3>
           <p>支持 10+ 项目同时并行：用 <code>/ng 项目名</code> 一键建专属项目群并绑定；群内消息严格路由到该项目，平时闲聊不打扰 Agent。</p>
         </div>
         <div class="card">
-          <h3>📎 飞书双向收发资料</h3>
+          <h3><span class="ico-badge"><svg class="ico"><use href="#i-paperclip"/></svg></span>飞书双向收发资料</h3>
           <p>把 PDF/截图直接拖进群里，自动存到项目 <code>_local-docs/feishu/</code>（不污染 Git）；说一句「给我发下文件 路径」秒取项目文档。</p>
         </div>
         <div class="card">
-          <h3>🔕 安静不刷屏</h3>
+          <h3><span class="ico-badge"><svg class="ico"><use href="#i-bell-off"/></svg></span>安静不刷屏</h3>
           <p>默认 <code>waiting</code> 安静模式（只推待确认与专属群长任务完成），支持 120 秒冷却、单项目静音、以及「通知」卡片 4 档一键切换。</p>
         </div>
         <div class="card">
-          <h3>🚀 远程搜项目、一键拉起</h3>
+          <h3><span class="ico-badge"><svg class="ico"><use href="#i-rocket"/></svg></span>远程搜项目、一键拉起</h3>
           <p>即使某个项目还没打开终端，发 <code>/l 关键词</code> 搜出来，点按钮即可在远端宿主机后台静默拉起 tmux 会话。</p>
         </div>
         <div class="card">
-          <h3>🔐 最小权限团队协作</h3>
+          <h3><span class="ico-badge"><svg class="ico"><use href="#i-shield"/></svg></span>最小权限团队协作</h3>
           <p>管理员可通过 <code>/m add @同事</code> 授权同事参与某个项目群；同事只能在该群内与绑定的项目交互，无权越界操作其他项目或终止会话。</p>
         </div>
       </div>
@@ -754,7 +823,10 @@
         <svg viewBox="0 0 880 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HRun Bot 架构图">
           <!-- Boxes -->
           <rect x="12" y="42" width="166" height="122" rx="14" fill="#F8F7F4" stroke="#D4CFC2" stroke-width="1.5"/>
-          <text x="95" y="76" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">📱 飞书手机 / 电脑</text>
+          <g transform="translate(27,62)" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <rect x="3" y="1" width="10" height="14" rx="2"/><line x1="8" y1="12" x2="8.01" y2="12"/>
+          </g>
+          <text x="103" y="75" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">飞书手机 / 电脑</text>
           <text x="95" y="100" text-anchor="middle" fill="#52525B" font-size="12">私聊指挥 · 项目协作群</text>
           <text x="95" y="120" text-anchor="middle" fill="#52525B" font-size="12">点卡片按钮 · 发/收文件</text>
           <rect x="44" y="134" width="102" height="20" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
@@ -771,7 +843,10 @@
           <text x="268" y="38" fill="#0F766E" font-size="12" font-weight="700">常驻宿主机 · Mac / Linux（零公网端口暴露）</text>
 
           <rect x="266" y="54" width="160" height="114" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
-          <text x="346" y="82" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">🤖 hrun-bot</text>
+          <g transform="translate(298,68)" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <rect x="2" y="5" width="12" height="9" rx="2"/><path d="M8 5V2H5"/><circle cx="6" cy="9.5" r="0.8" fill="#0F766E"/><circle cx="10" cy="9.5" r="0.8" fill="#0F766E"/>
+          </g>
+          <text x="355" y="81" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">hrun-bot</text>
           <text x="346" y="104" text-anchor="middle" fill="#52525B" font-size="11.5">权限白名单 &amp; 群分权</text>
           <text x="346" y="122" text-anchor="middle" fill="#52525B" font-size="11.5">中文口语 / 命令路由</text>
           <text x="346" y="140" text-anchor="middle" fill="#52525B" font-size="11.5">状态轮询 &amp; 降噪推送</text>
@@ -783,7 +858,10 @@
           <text x="446" y="100" text-anchor="middle" fill="#52525B" font-size="10.5">127.0.0.1</text>
 
           <rect x="468" y="54" width="150" height="114" rx="12" fill="#FFFFFF" stroke="#D4CFC2" stroke-width="1.5"/>
-          <text x="543" y="82" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">⚙️ hrun 服务</text>
+          <g transform="translate(495,68)" stroke="#52525B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <rect x="2" y="2" width="12" height="5" rx="1.5"/><rect x="2" y="9" width="12" height="5" rx="1.5"/><circle cx="5" cy="4.5" r="0.6" fill="#52525B"/><circle cx="5" cy="11.5" r="0.6" fill="#52525B"/>
+          </g>
+          <text x="553" y="81" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">hrun 服务</text>
           <text x="543" y="104" text-anchor="middle" fill="#52525B" font-size="11.5">项目库 &amp; 多主机配置</text>
           <text x="543" y="122" text-anchor="middle" fill="#52525B" font-size="11.5">tmux 抓屏与输入注入</text>
           <text x="543" y="140" text-anchor="middle" fill="#52525B" font-size="11.5">安全读写项目文件</text>
@@ -795,7 +873,10 @@
 
           <!-- Targets -->
           <rect x="694" y="34" width="174" height="138" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
-          <text x="781" y="64" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">💻 各主机 AI Agent</text>
+          <g transform="translate(711,51)" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <polyline points="3 11 7 7 3 3"/><line x1="9" y1="12" x2="14" y2="12"/>
+          </g>
+          <text x="789" y="64" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">各主机 AI Agent</text>
           <text x="781" y="88" text-anchor="middle" fill="#78350F" font-size="12">本机 Mac · Mac Studio · Linux 服务器</text>
           <rect x="714" y="102" width="134" height="22" rx="6" fill="#FFFFFF" stroke="#FDE68A"/>
           <text x="781" y="117" text-anchor="middle" fill="#18181B" font-size="11.5" font-family="monospace">tmux · agy / claude</text>
@@ -833,15 +914,15 @@
               • <strong>web-app</strong>（DevMac · agy · 空闲）<br/>
               • <strong>api-service</strong>（DevMac · claude · 等待确认）
               <div class="mini-btns">
-                <span class="mini-btn primary">🎯 切到 web-app</span>
-                <span class="mini-btn">👀 看屏</span>
+                <span class="mini-btn primary"><svg class="ico ico-sm"><use href="#i-target"/></svg>切到 web-app</span>
+                <span class="mini-btn"><svg class="ico ico-sm"><use href="#i-eye"/></svg>看屏</span>
               </div>
             </div>
             <div class="bubble-me">#web-app 帮我把首页的数据口径再核对一遍</div>
             <div class="bubble-bot">
               <div class="b-title">已送达 → web-app</div>
               目标：web-app · DevMac · <code>agy</code>
-              <div class="mini-btns"><span class="mini-btn">👀 看最新输出</span></div>
+              <div class="mini-btns"><span class="mini-btn"><svg class="ico ico-sm"><use href="#i-eye"/></svg>看最新输出</span></div>
             </div>
           </div>
         </div>
@@ -855,14 +936,14 @@
           <div class="chat-body">
             <div class="bubble-me">给我发下文件 docs/product/汇报指南.md</div>
             <div class="bubble-bot">
-              <div class="b-title">📤 已发送文件 · 汇报指南.md</div>
+              <div class="b-title"><svg class="ico ico-sm"><use href="#i-upload"/></svg>已发送文件 · 汇报指南.md</div>
               已直接把文件作为飞书附件发到当前聊天（图片自动内联大图预览）。
             </div>
-            <div class="bubble-me">📎 [发送了 需求原型.pdf]</div>
+            <div class="bubble-me"><svg class="ico ico-sm"><use href="#i-paperclip"/></svg>[发送了 需求原型.pdf]</div>
             <div class="bubble-bot">
-              <div class="b-title">📥 已存入项目资料目录</div>
+              <div class="b-title"><svg class="ico ico-sm"><use href="#i-download"/></svg>已存入项目资料目录</div>
               保存至 <code>_local-docs/feishu/需求原型.pdf</code>
-              <div class="mini-btns"><span class="mini-btn primary">🤖 让 Agent 阅读此资料</span></div>
+              <div class="mini-btns"><span class="mini-btn primary"><svg class="ico ico-sm"><use href="#i-bot"/></svg>让 Agent 阅读此资料</span></div>
             </div>
           </div>
         </div>
@@ -878,11 +959,11 @@
             <div class="bubble-bot">
               <div class="b-title">匹配项目（1 个）</div>
               • <strong>api-service</strong>（未运行 · DevMac）
-              <div class="mini-btns"><span class="mini-btn primary">🚀 后台拉起 api-service</span></div>
+              <div class="mini-btns"><span class="mini-btn primary"><svg class="ico ico-sm"><use href="#i-rocket"/></svg>后台拉起 api-service</span></div>
             </div>
             <div class="bubble-me">/ng web-app</div>
             <div class="bubble-bot">
-              <div class="b-title">🎉 已创建专属项目群 · HRun · web-app</div>
+              <div class="b-title"><svg class="ico ico-sm"><use href="#i-check"/></svg>已创建专属项目群 · HRun · web-app</div>
               已自动绑定 <code>web-app</code>，随时可拉同事进群并用 <code>/m add @同事</code> 授权。
             </div>
           </div>
@@ -897,18 +978,18 @@
           <div class="chat-body">
             <div class="bubble-me">通知</div>
             <div class="bubble-bot">
-              <div class="b-title">🔔 通知模式控制（当前：waiting）</div>
+              <div class="b-title"><svg class="ico ico-sm"><use href="#i-bell"/></svg>通知模式控制（当前：waiting）</div>
               点击下方按钮即可实时切换：
               <div class="mini-btns">
-                <span class="mini-btn primary">⏳ 仅待确认</span>
-                <span class="mini-btn">👥 仅项目群</span>
-                <span class="mini-btn">📢 全部推送</span>
-                <span class="mini-btn">🔕 全部静音</span>
+                <span class="mini-btn primary"><svg class="ico ico-sm"><use href="#i-clock"/></svg>仅待确认</span>
+                <span class="mini-btn"><svg class="ico ico-sm"><use href="#i-users"/></svg>仅项目群</span>
+                <span class="mini-btn"><svg class="ico ico-sm"><use href="#i-radio"/></svg>全部推送</span>
+                <span class="mini-btn"><svg class="ico ico-sm"><use href="#i-bell-off"/></svg>全部静音</span>
               </div>
             </div>
             <div class="bubble-me">静音</div>
             <div class="bubble-bot">
-              <div class="b-title">🔕 推送模式已切换为 off</div>
+              <div class="b-title"><svg class="ico ico-sm"><use href="#i-bell-off"/></svg>推送模式已切换为 off</div>
               不再主动打扰，你随时仍可主动查屏和发指令。
             </div>
           </div>
@@ -961,7 +1042,7 @@
             <tr data-cat="daily admin">
               <td><button class="copy-chip" data-copy="/l 关键词">/l 关键词</button></td>
               <td><code>/ls 关键词</code></td>
-              <td>按名称/路径/备注模糊搜索项目，结果直接带「🚀 拉起」按钮</td>
+              <td>按名称/路径/备注模糊搜索项目，结果直接带「拉起」按钮</td>
               <td><span class="badge badge-admin">管理员</span></td>
             </tr>
             <tr data-cat="daily">
@@ -973,7 +1054,7 @@
             <tr data-cat="file">
               <td><button class="copy-chip" data-copy="文件">文件</button><button class="copy-chip" data-copy="看目录 docs">看目录 docs</button></td>
               <td><code>/f [目录]</code> <code>/files</code> <code>目录</code></td>
-              <td>浏览项目目录，文件列表自带一键「📤 发送」按钮</td>
+              <td>浏览项目目录，文件列表自带一键「发送」按钮</td>
               <td><span class="badge badge-all">全员</span></td>
             </tr>
             <tr data-cat="file">
@@ -1069,19 +1150,19 @@
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>1️⃣ 群里正常聊天，不会误触发</h3>
+          <h3><span class="num-badge">1</span>群里正常聊天，不会误触发</h3>
           <p>同事之间在群里讨论需求、闲聊时，机器人完全保持安静。只有当你<strong>主动 <code>@HRun Bot</code></strong>、<strong>引用回复机器人卡片</strong>，或发送以 <code>/</code> 开头的命令时，才会转交给项目 AI 助手。</p>
         </div>
         <div class="card">
-          <h3>2️⃣ @机器人 直接提需求或问进度</h3>
+          <h3><span class="num-badge">2</span>@机器人 直接提需求或问进度</h3>
           <p>例如发送：<code>@HRun Bot 帮我把首页的数据口径检查一遍</code>。你的指令会自动带上你的名字标识送入项目终端，随后可发 <code>@HRun Bot 看屏</code> 查看最新输出。</p>
         </div>
         <div class="card">
-          <h3>3️⃣ 扔参考资料 &amp; 取产出文件</h3>
+          <h3><span class="num-badge">3</span>扔参考资料 &amp; 取产出文件</h3>
           <p>把需求文档、表格或截图直接发到群里，Bot 会安全存到项目的资料目录，点击卡片上的「让 Agent 阅读此资料」即可；想拿项目里的文档，直接发 <code>@HRun Bot 给我发下文件 路径</code> 或 <code>@HRun Bot 文件</code> 浏览下载。</p>
         </div>
         <div class="card">
-          <h3>4️⃣ 权限受控，放心协作</h3>
+          <h3><span class="num-badge">4</span>权限受控，放心协作</h3>
           <p>管理员需在群里执行一次 <code>/m add @你的名字</code> 授权。如果提示无权限，发送 <code>/whoami</code> 把你的信息发给群主/管理员授权即可。</p>
         </div>
       </div>
@@ -1272,7 +1353,7 @@ hrun-bot -config ~/.hrun/bot.yaml</div>
             <span class="rel-sum">内置单文件 HTML 完整使用指南，支持飞书一键发送</span>
           </div>
           <ul>
-            <li>新增 <code>/guide</code>（口语 <code>使用指南</code> / <code>完整指南</code> / <code>发手册</code>）及帮助/关于卡片「📄 发送完整 HTML 使用指南」按钮，一键发送可离线阅读、可搜索复制命令的精美 HTML 手册。</li>
+            <li>新增 <code>/guide</code>（口语 <code>使用指南</code> / <code>完整指南</code> / <code>发手册</code>）及帮助/关于卡片「发送完整 HTML 使用指南」按钮，一键发送可离线阅读、可搜索复制命令的精美 HTML 手册。</li>
             <li>统一 <code>ProbeSessions</code> 抓屏窗口，配合 HRun 服务端修复不同 <code>lines</code> 参数导致误判「正在执行上一条任务」的问题。</li>
           </ul>
         </div>
