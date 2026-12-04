@@ -1,25 +1,25 @@
 class HrunBot < Formula
   desc "Feishu WebSocket remote control & collaboration companion bot for HRun"
-  homepage "https://github.com/ice5kysl/homebrew-tap"
-  version "0.2.8"
+  homepage "https://ice5kysl.github.io/hrun/#bot"
+  version "0.3.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-darwin-arm64.tar.gz"
-      sha256 "65baf3a69094f19442218800d25a1e464692afa38ad838f39f44cf02e9e250cf"
+      sha256 "988c40920b6142c46451f4a5f5bd74561debabc5d63d1d3b975d2874bd4e35b8"
     else
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-darwin-amd64.tar.gz"
-      sha256 "0cba5458de10c2bb7bf9dbc1053863b72c50be98f2d102f2a8a6767391e57c5a"
+      sha256 "a84ae427cae21b330c242b53dd10d9e453b6c12a08608c051fe35727ea5ed733"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-linux-arm64.tar.gz"
-      sha256 "abb6c420f0e253a0f78072d73b178c509efb9a0f3207a84159c888e9e3971680"
+      sha256 "3bf73d86b5f3212c23a20025d5a8f02ad86033375b82b284fd6b8c82122e037c"
     else
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-linux-amd64.tar.gz"
-      sha256 "b0c448b41a3c8084f923a226949e29dbe6c84c33175e8e4aa7a1e2f6257a128b"
+      sha256 "9d2bb8a76cebc22c98ce9c68161a00027d70236f8c48c769f2bc2eafb2d75443"
     end
   end
 
@@ -32,7 +32,8 @@ class HrunBot < Formula
       Quick start:
         1. Ensure HRun Web is running locally: hrun web --no-browser
         2. Create ~/.hrun/bot.yaml (chmod 600) with your Feishu app_id & app_secret
-        3. Run: hrun-bot -config ~/.hrun/bot.yaml
+        3. Check environment: hrun-bot doctor
+        4. Run: hrun-bot -config ~/.hrun/bot.yaml
     EOS
   end
 

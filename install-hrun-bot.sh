@@ -3,7 +3,7 @@ set -euo pipefail
 
 TAP_REPO="${HRUN_TAP_REPO:-ice5kysl/homebrew-tap}"
 INSTALL_DIR="${HRUN_BOT_INSTALL_DIR:-$HOME/.local/bin}"
-VERSION="${HRUN_BOT_VERSION:-v0.2.8}"
+VERSION="${HRUN_BOT_VERSION:-v0.3.0}"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33mwarn:\033[0m %s\n' "$*" >&2; }
@@ -48,4 +48,4 @@ case ":$PATH:" in
     ;;
 esac
 
-info "Done! Configure ~/.hrun/bot.yaml (chmod 600) and run: hrun-bot -config ~/.hrun/bot.yaml"
+info "Done! Configure ~/.hrun/bot.yaml (chmod 600), verify with 'hrun-bot doctor', and run: hrun-bot -config ~/.hrun/bot.yaml"
