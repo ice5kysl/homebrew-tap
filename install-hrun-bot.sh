@@ -3,7 +3,7 @@ set -euo pipefail
 
 TAP_REPO="${HRUN_TAP_REPO:-ice5kysl/homebrew-tap}"
 INSTALL_DIR="${HRUN_BOT_INSTALL_DIR:-$HOME/.local/bin}"
-VERSION="${HRUN_BOT_VERSION:-v0.2.7}"
+VERSION="${HRUN_BOT_VERSION:-v0.2.8}"
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33mwarn:\033[0m %s\n' "$*" >&2; }

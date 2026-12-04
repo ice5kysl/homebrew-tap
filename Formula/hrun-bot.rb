@@ -1,25 +1,25 @@
 class HrunBot < Formula
   desc "Feishu WebSocket remote control & collaboration companion bot for HRun"
   homepage "https://github.com/ice5kysl/homebrew-tap"
-  version "0.2.7"
+  version "0.2.8"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-darwin-arm64.tar.gz"
-      sha256 "d3bd7fe2bcf60decb14bfbb7a8426c82abe2bcefcb95030548f9f7f1458d00f2"
+      sha256 "65baf3a69094f19442218800d25a1e464692afa38ad838f39f44cf02e9e250cf"
     else
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-darwin-amd64.tar.gz"
-      sha256 "f02494bc01f4e4f9141a0e63ab3df32da4b5d8e68db935b2e093c2d27924260f"
+      sha256 "0cba5458de10c2bb7bf9dbc1053863b72c50be98f2d102f2a8a6767391e57c5a"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-linux-arm64.tar.gz"
-      sha256 "cd1eaa119c7c6ae3a56112ed4fff1fd65eb2989ea666649b2c7278f101e48404"
+      sha256 "abb6c420f0e253a0f78072d73b178c509efb9a0f3207a84159c888e9e3971680"
     else
       url "https://github.com/ice5kysl/homebrew-tap/releases/download/hrun-bot-v#{version}/hrun-bot-linux-amd64.tar.gz"
-      sha256 "33d2a1aa3749492466b687db7ebe8d24b259bd4ac9e7a92368c5054188c76d16"
+      sha256 "b0c448b41a3c8084f923a226949e29dbe6c84c33175e8e4aa7a1e2f6257a128b"
     end
   end
 

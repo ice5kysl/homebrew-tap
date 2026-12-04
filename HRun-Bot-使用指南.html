@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HRun Bot · 关于与使用指南 (v0.2.7)</title>
+  <title>HRun Bot · 关于与使用指南 (v0.2.8)</title>
   <style>
     :root {
       --bg: #f8f7f4;
@@ -215,7 +215,7 @@
     /* Cards & Grids */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
     .grid-3 {
@@ -343,6 +343,8 @@
       background: #fff;
       border: 1px solid var(--border-strong);
       color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .chat-body {
       padding: 16px 18px;
@@ -688,8 +690,20 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Clean static infographic mode when rendering to PNG (?export=png) */
+    html:has(body.export-png) { scroll-behavior: auto !important; }
+    body.export-png .topbar { position: static; backdrop-filter: none; }
+    body.export-png .nav-links,
+    body.export-png .cmd-toolbar,
+    body.export-png .code-copy { display: none !important; }
+    body.export-png .wrap { padding: 24px 20px 36px; }
+    body.export-png section { margin-bottom: 28px; }
+    body.export-png .hero { padding: 28px 30px; margin-bottom: 24px; }
+    body.export-png details.faq summary::after { display: none; }
+
     @media (max-width: 680px) {
       .hero { padding: 26px 20px; }
+      .grid-2 { grid-template-columns: 1fr; }
       table.cmd-table thead { display: none; }
       table.cmd-table, table.cmd-table tbody, table.cmd-table tr, table.cmd-table td {
         display: block;
@@ -732,7 +746,7 @@
       <a class="brand" href="#top">
         <span class="brand-dot">HR</span>
         <span>HRun Bot 使用指南</span>
-        <span class="ver-pill">v0.2.7</span>
+        <span class="ver-pill">v0.2.8</span>
       </a>
       <nav class="nav-links">
         <a href="#overview">简介</a>
@@ -1328,6 +1342,16 @@ hrun-bot -config ~/.hrun/bot.yaml</div>
       <div class="rel-list">
         <div class="rel-item">
           <div class="rel-head">
+            <span class="rel-ver">v0.2.8</span>
+            <span class="rel-date">2026-12-04</span>
+            <span class="rel-sum">使用指南支持高清 PNG 长图直发飞书聊天</span>
+          </div>
+          <ul>
+            <li>将使用指南渲染为全 SVG 矢量图标的高清 PNG 长图，在飞书里发 <code>使用指南</code> 或 <code>/guide</code> 直接内联展示图片，手机端无需下载即可滑动放大阅读；同时保留按钮按需发送可复制命令的 HTML 版。</li>
+          </ul>
+        </div>
+        <div class="rel-item">
+          <div class="rel-head">
             <span class="rel-ver">v0.2.7</span>
             <span class="rel-date">2026-12-04</span>
             <span class="rel-sum">支持 Homebrew 与 curl 一行安装，跨平台二进制公开发布</span>
@@ -1407,6 +1431,10 @@ hrun-bot -config ~/.hrun/bot.yaml</div>
 
   <script>
     (function () {
+      if (window.location.search.indexOf('export=png') !== -1) {
+        document.body.classList.add('export-png');
+        document.querySelectorAll('details.faq').forEach(function (d) { d.setAttribute('open', ''); });
+      }
       var search = document.getElementById('cmdSearch');
       var rows = Array.prototype.slice.call(document.querySelectorAll('#cmdTable tbody tr'));
       var pills = Array.prototype.slice.call(document.querySelectorAll('.fpill'));
