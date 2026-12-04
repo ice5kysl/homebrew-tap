@@ -713,7 +713,7 @@
       <div class="sec-head">
         <div class="sec-kicker">01 · Overview</div>
         <h2 class="sec-title">为什么用 HRun Bot？</h2>
-        <p class="sec-desc">把原本藏在 MacStudio / 多台开发机 tmux 里的 AI 终端，变成飞书里清晰可控的协作窗口。</p>
+        <p class="sec-desc">把原本藏在常驻开发机 / 多台服务器 tmux 里的 AI 终端，变成飞书里清晰可控的协作窗口。</p>
       </div>
       <div class="grid-3">
         <div class="card">
@@ -734,7 +734,7 @@
         </div>
         <div class="card">
           <h3>🚀 远程搜项目、一键拉起</h3>
-          <p>即使某个项目还没打开终端，发 <code>/l 关键词</code> 搜出来，点按钮即可在远端 MacStudio 后台静默拉起 tmux 会话。</p>
+          <p>即使某个项目还没打开终端，发 <code>/l 关键词</code> 搜出来，点按钮即可在远端宿主机后台静默拉起 tmux 会话。</p>
         </div>
         <div class="card">
           <h3>🔐 最小权限团队协作</h3>
@@ -748,7 +748,7 @@
       <div class="sec-head">
         <div class="sec-kicker">02 · Architecture</div>
         <h2 class="sec-title">工作原理与安全模型</h2>
-        <p class="sec-desc">HRun Bot 运行在常开的 MacStudio 上，通过官方飞书 SDK 主动向外建立长连接，本地通过 HRun API 调度各主机终端。</p>
+        <p class="sec-desc">HRun Bot 运行在你常开的 Mac 或 Linux 宿主机上，通过官方飞书 SDK 主动向外建立长连接，本地通过 HRun API 调度各主机终端。</p>
       </div>
       <div class="arch-box">
         <svg viewBox="0 0 880 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HRun Bot 架构图">
@@ -766,9 +766,9 @@
           <polygon points="178,103 186,98 186,108" fill="#0F766E"/>
           <text x="212" y="92" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="600">WSS 长连接</text>
 
-          <!-- MacStudio Group -->
+          <!-- Host Group -->
           <rect x="248" y="16" width="388" height="174" rx="16" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
-          <text x="268" y="38" fill="#0F766E" font-size="12" font-weight="700">MacStudio 常驻宿主机（零公网端口暴露）</text>
+          <text x="268" y="38" fill="#0F766E" font-size="12" font-weight="700">常驻宿主机 · Mac / Linux（零公网端口暴露）</text>
 
           <rect x="266" y="54" width="160" height="114" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
           <text x="346" y="82" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">🤖 hrun-bot</text>
@@ -796,7 +796,7 @@
           <!-- Targets -->
           <rect x="694" y="34" width="174" height="138" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
           <text x="781" y="64" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700">💻 各主机 AI Agent</text>
-          <text x="781" y="88" text-anchor="middle" fill="#78350F" font-size="12">MacStudio · 本机 Mac · 服务器</text>
+          <text x="781" y="88" text-anchor="middle" fill="#78350F" font-size="12">本机 Mac · Mac Studio · Linux 服务器</text>
           <rect x="714" y="102" width="134" height="22" rx="6" fill="#FFFFFF" stroke="#FDE68A"/>
           <text x="781" y="117" text-anchor="middle" fill="#18181B" font-size="11.5" font-family="monospace">tmux · agy / claude</text>
           <rect x="714" y="132" width="134" height="22" rx="6" fill="#FFFFFF" stroke="#FDE68A"/>
@@ -829,18 +829,18 @@
           <div class="chat-body">
             <div class="bubble-me">列表</div>
             <div class="bubble-bot">
-              <div class="b-title">当前运行中的会话（3 个）</div>
-              • <strong>shu</strong>（MacStudio · agy · 空闲）<br/>
-              • <strong>LLMPool</strong>（MacStudio · agy · 等待确认）
+              <div class="b-title">当前运行中的会话（2 个）</div>
+              • <strong>web-app</strong>（DevMac · agy · 空闲）<br/>
+              • <strong>api-service</strong>（DevMac · claude · 等待确认）
               <div class="mini-btns">
-                <span class="mini-btn primary">🎯 切到 shu</span>
+                <span class="mini-btn primary">🎯 切到 web-app</span>
                 <span class="mini-btn">👀 看屏</span>
               </div>
             </div>
-            <div class="bubble-me">#shu 帮我把验收报告里的核心数字再核对一遍</div>
+            <div class="bubble-me">#web-app 帮我把首页的数据口径再核对一遍</div>
             <div class="bubble-bot">
-              <div class="b-title">已送达 → shu</div>
-              目标：shu · MacStudio · <code>agy</code>
+              <div class="b-title">已送达 → web-app</div>
+              目标：web-app · DevMac · <code>agy</code>
               <div class="mini-btns"><span class="mini-btn">👀 看最新输出</span></div>
             </div>
           </div>
@@ -874,16 +874,16 @@
             <span class="chat-tag">管理员</span>
           </div>
           <div class="chat-body">
-            <div class="bubble-me">/l llm</div>
+            <div class="bubble-me">/l api</div>
             <div class="bubble-bot">
               <div class="b-title">匹配项目（1 个）</div>
-              • <strong>LLMPool</strong>（未运行 · MacStudio）
-              <div class="mini-btns"><span class="mini-btn primary">🚀 后台拉起 LLMPool</span></div>
+              • <strong>api-service</strong>（未运行 · DevMac）
+              <div class="mini-btns"><span class="mini-btn primary">🚀 后台拉起 api-service</span></div>
             </div>
-            <div class="bubble-me">/ng shu</div>
+            <div class="bubble-me">/ng web-app</div>
             <div class="bubble-bot">
-              <div class="b-title">🎉 已创建专属项目群 · HRun · shu</div>
-              已自动绑定 <code>shu</code>，随时可拉同事进群并用 <code>/m add @同事</code> 授权。
+              <div class="b-title">🎉 已创建专属项目群 · HRun · web-app</div>
+              已自动绑定 <code>web-app</code>，随时可拉同事进群并用 <code>/m add @同事</code> 授权。
             </div>
           </div>
         </div>
@@ -1101,10 +1101,16 @@
             <span class="step-num">1</span>
             <h3>准备宿主机：安装 tmux 与 HRun 并保持后台运行</h3>
           </div>
-          <p>推荐部署在一台不关机的 Mac（如 MacStudio / Mac mini）或 Linux 服务器上。先安装并启动 <code>hrun web</code>（<code>hrun-bot</code> 会自动读取同机 <code>~/.hrun/hrun.db.web.json</code> 的端口与令牌，无需手工复制 Token）：</p>
+          <p>推荐部署在一台不关机的 Mac（如 Mac Studio / Mac mini）或 Linux 服务器上。先安装 <code>tmux</code> 与 <code>hrun</code> 主程序并启动 <code>hrun web</code>（<code>hrun-bot</code> 会自动读取同机 <code>~/.hrun/hrun.db.web.json</code> 的端口与令牌，无需手工复制 Token）：</p>
           <div class="code-block"><button class="code-copy" data-copy="brew install tmux
-hrun web --no-browser">复制</button>brew install tmux
-hrun web --no-browser</div>
+brew install ice5kysl/tap/hrun
+hrun web --no-browser">复制</button># 方式 A：Homebrew（macOS / Linux 推荐）
+brew install tmux
+brew install ice5kysl/tap/hrun
+hrun web --no-browser
+
+# 方式 B：无 Homebrew 时用 curl 一行安装 hrun
+curl -fsSL https://raw.githubusercontent.com/ice5kysl/hrun/main/install.sh | bash</div>
         </div>
 
         <div class="step-card">
@@ -1125,11 +1131,11 @@ hrun web --no-browser</div>
             <span class="step-num">3</span>
             <h3>安装 hrun-bot 并填写配置文件</h3>
           </div>
-          <p><strong>方式 A（推荐，macOS / Linux Homebrew 一行安装，无需 Go 环境）：</strong></p>
+          <p><strong>方式 A（推荐，macOS / Linux Homebrew 一行安装，无需 Go 环境、后续 <code>brew upgrade hrun-bot</code> 随时升级）：</strong></p>
           <div class="code-block"><button class="code-copy" data-copy="brew install ice5kysl/tap/hrun-bot
 mkdir -p ~/.hrun && chmod 700 ~/.hrun">复制</button>brew install ice5kysl/tap/hrun-bot
 mkdir -p ~/.hrun && chmod 700 ~/.hrun</div>
-          <p style="margin-top: 10px;"><strong>方式 B（curl 一行安装，自动识别 Mac Apple Silicon / Intel / Linux）：</strong></p>
+          <p style="margin-top: 10px;"><strong>方式 B（curl 一行安装，自动识别 Mac Apple Silicon / Intel / Linux，安装到 <code>~/.local/bin/hrun-bot</code>）：</strong></p>
           <div class="code-block"><button class="code-copy" data-copy="curl -fsSL https://raw.githubusercontent.com/ice5kysl/homebrew-tap/main/install-hrun-bot.sh | bash
 mkdir -p ~/.hrun && chmod 700 ~/.hrun">复制</button>curl -fsSL https://raw.githubusercontent.com/ice5kysl/homebrew-tap/main/install-hrun-bot.sh | bash
 mkdir -p ~/.hrun && chmod 700 ~/.hrun</div>
@@ -1202,7 +1208,7 @@ hrun-bot -config ~/.hrun/bot.yaml</div>
       <details class="faq">
         <summary>HRun Bot 依赖 HRun 吗？我本地电脑关机了还能用吗？</summary>
         <div class="faq-body">
-          <strong>依赖同机的 HRun 服务</strong>（<code>hrun-bot</code> 负责飞书通信与路由，<code>hrun</code> 负责项目管理、SSH 调度与 tmux 抓屏/发指令）。目前 <code>hrun</code> 和 <code>hrun-bot</code> 都以常驻后台服务部署在<strong>不关机的 MacStudio</strong> 上，所以你的笔记本合盖、外出用手机飞书时，依然 24 小时在线可用。
+          <strong>依赖同机的 HRun 服务</strong>（<code>hrun-bot</code> 负责飞书通信与路由，<code>hrun</code> 负责项目管理、SSH 调度与 tmux 抓屏/发指令）。推荐将 <code>hrun web --no-browser</code> 与 <code>hrun-bot</code> 一起以 <code>launchd</code> / <code>systemd</code> 常驻运行在不关机的主机（如 Mac Studio / Mac mini / Linux 服务器）上，笔记本合盖外出用手机飞书也能 24 小时在线遥控。
         </div>
       </details>
 
